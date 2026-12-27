@@ -68,7 +68,11 @@ def bounded [Fintype P] (P' : Set P) (t : ℕ) : Prop := P'.toFinset.card ≤ t
 
 def independent (P : Type) [Fintype P] (t : ℕ) : Faults P where
   sets := {U | bounded U t}
-  live := ⟨∅, by simp [bounded]⟩
+  live := ⟨∅, by
+    rw [Set.mem_ofPred_eq]
+    unfold bounded
+    rw [@Set.toFinset_empty, Finset.card_empty]
+    exact Nat.zero_le t⟩
 end Alemetria.P105
 
 namespace Alemetria.P103
