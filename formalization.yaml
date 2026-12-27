@@ -1,0 +1,405 @@
+version: v0.4
+project:
+  name: Mathematical limits of justified research conclusions under altered input data
+  authors:
+  - A.V.Blinkova
+  responsible_maintainers:
+  - A.V.Blinkova
+  description: 'Обоснованность социологического вывода зависит от точности данных и
+    различий, которые позволяют установить наблюдения. Г. С. Батыгин (1986, с. 6–7)
+    рассматривал основания переходов от факта к закономерности и от факта вместе с закономерностью
+    к действию. Г. И. Саганенко (1994, с. 5–22) различала общие и предметно-специфические
+    условия обоснованности результата. Ю. Н. Толстова (2018) и Н. С. Бабич (2026) связывают
+    измерение с моделью изучаемого явления. Алеметрия развивает результат о сохранении
+    решений (DOI: 10.5281/zenodo.25166011), исследуя информационные условия выбора решения
+    и точной классификации при искажении данных.
+
+
+    Первая группа. Обоснование выбора решения при ошибках повторных наблюдений. Пусть
+    множество историй конечно, а каждой истории соответствует непустое множество допустимых
+    решений. Безошибочно достаточный набор координат допускает общий выбор в каждой
+    группе историй, совпадающих по этим координатам. При одинаковых множествах решений
+    и совпадении полного семейства безошибочно достаточных наборов наблюдений все устойчивые
+    заранее заданные планы повторов совпадают для любых двух каталогов на любой непустой
+    подобласти историй и при любом бюджете замен тогда и только тогда, когда каждое
+    непустое попарно совместимое подсемейство множеств решений имеет общее решение (2-Хелли).
+    Координаты конечны, поименованы и общи для двух каталогов; алфавиты могут различаться
+    и быть бесконечными. При 2-Хелли необходимый и достаточный порог: суммарное число
+    повторов по каждому минимальному по включению множеству различающихся координат
+    двух историй с непересекающимися множествами допустимых решений не меньше 2t+1 при
+    бюджете t замен. Если 2-Хелли нарушено, два каталога с равными безошибочными семействами
+    и противоположной устойчивостью существуют уже на некоторой непустой подобласти
+    при трех двоичных координатах, одном чтении каждой и бюджете одной замены.
+
+
+    Вторая группа. Обоснование классификации при ошибках наблюдения. Задан произвольный
+    фиксированный канал с непустым множеством возможных выходов каждой исходной последовательности;
+    пространство слов — полное произведение по конечному числу координат; каждый алфавит
+    содержит не менее двух значений и может быть бесконечным. Набор координат достаточен
+    без ошибок, если совпадающие по ним истории имеют одно целевое значение. Любые конечные
+    каталоги с одинаковыми полными семействами безошибочно достаточных наборов имеют
+    одинаковый вердикт о существовании безошибочной классификации тогда и только тогда,
+    когда наличие общего возможного выхода у двух слов зависит лишь от множества различающихся
+    координат, а семейство таких множеств замкнуто относительно подмножеств. Нарушение
+    равносильно существованию двух каталогов на двух или трех поименованных историях
+    с общим целевым отображением и одинаковыми безошибочными семействами: ровно один
+    допускает точную классификацию. Три истории необходимы в общем случае: существует
+    канал, сохраняющий перенос на каталогах не более чем из двух историй, но нарушающий
+    на трех. Декодер существует отдельно для каждого каталога, не один для всех.
+
+
+    Первая группа использует вспомогательный аппарат второй, но не выводится из всей
+    второй теоремы. Перенос в однозначном случае Хэмминговых подмен известен (Demetrovics,
+    Katona, Miklós, 2008, предложение 2.1); пересечения множеств решений — Inuiguchi
+    и Li (2008, §2.2); класс графов смешиваемости — Simas (2026, §4.1, теорема 4.6).
+    Здесь доказаны границы универсального переноса планов и вердикта для произвольного
+    фиксированного канала. Формальные ограничения не заменяют предметного обоснования
+    эмпирического вывода.
+
+
+    A.V.Blinkova сформулировала социологическую проблему обоснованности вывода и разработала
+    методологические требования Алеметрии на основе изучения исторических оснований
+    измерения и интерпретации. Из этих требований возник вопрос о математических условиях
+    выбора решения и классификации при искажениях; автор интерпретировала результаты
+    социологически.
+
+
+    ИИ (ChatGPT) разработал математические критерии, доказательства и контрпримеры,
+    в частности условие 2-Хелли для переноса устойчивости и контркаталоги для фиксированного
+    канала. Эти шаги вошли в решение; ИИ использовался для формализации в Lean и проверки.
+
+
+    The justification of sociological conclusions depends on data accuracy and the distinctions
+    observations establish. G. S. Batygin (1986, pp. 6–7) examined transitions from
+    facts to regularities and from facts together with regularities to actions. G. I.
+    Saganenko (1994, pp. 5–22) distinguished general and domain-specific conditions
+    of justified results. Yu. N. Tolstova (2018) and N. S. Babich (2026) relate measurement
+    to a model of the observed phenomenon. Alemetria develops its Decision Preservation
+    result (DOI: 10.5281/zenodo.25166011), investigating information conditions for
+    decision choice and exact classification under distortions.
+
+
+    First group: Justification of decision choice under errors in repeated observations.
+    A noiseless sufficient coordinate set permits a common action within each class
+    of histories agreeing on those coordinates. For finitely many possible histories
+    with nonempty menus of permitted actions, universal transfer of robust precommitted
+    repetition-plan families between any two catalogues with the same menus and equal
+    full noiseless sufficient-test families holds if and only if every nonempty pairwise
+    compatible subfamily of menus has a common permitted action (2-Helly). Transfer
+    quantifies over every nonempty restriction of histories, finite common labelled
+    coordinates, arbitrary alphabet families (possibly different and infinite), and
+    every substitution budget. Under 2-Helly the exact threshold is a total repetition
+    count of at least 2t+1 on each inclusion-minimal difference support of two histories
+    with disjoint menus of permitted actions, for t substitutions. Otherwise two catalogues
+    on some nonempty restriction have equal noiseless families but opposite robustness
+    with three binary coordinates, one reading of each and a budget of one substitution.
+
+
+    Second group: Justification of classification under observation errors. An arbitrary
+    fixed channel assigns a nonempty possible-output set to each word of a full product
+    of finitely many alphabets, each with at least two symbols and not necessarily finite.
+    A noiseless sufficient coordinate set determines the target value on every class
+    of agreeing histories. All finite labelled catalogues with equal full noiseless
+    sufficient-coordinate families have the same verdict on decoder existence if and
+    only if common possible output depends only on the support of word differences and
+    the family of such supports is downward closed. Failure is equivalent to two catalogues
+    on either two or three named histories, with a common specified target and identical
+    noiseless sufficient-test families, exactly one admitting an error-free decoder.
+    Three histories can be necessary: a channel may satisfy transfer for up to two histories
+    yet fail on three. Decoder existence is per catalogue, not a single decoder for
+    all.
+
+
+    The first group reuses auxiliary apparatus of the second, not the second theorem
+    as a whole. Transfer for single-valued Hamming distortions is known (Demetrovics,
+    Katona and Miklós, 2008, Proposition 2.1); intersections of imprecise action sets
+    are treated by Inuiguchi and Li (2008, §2.2); the relevant class of confusability
+    graphs is described by Simas (2026, §4.1, Theorem 4.6). The selected claims concern
+    universal plan transfer and decoder-existence transfer for arbitrary fixed channels.
+    These formal limits do not replace empirical justification.
+
+
+    A.V.Blinkova formulated the sociological problem of justifying conclusions and developed
+    Alemetria’s methodological requirements from the historical foundations of measurement
+    and interpretation. These requirements led to the mathematical question of decision
+    choice and classification under distortions; the author interpreted the results
+    sociologically.
+
+
+    AI (ChatGPT) developed the mathematical criteria, proofs and counterexamples, including
+    the 2-Helly condition for robustness transfer and countercatalogues for the fixed-channel
+    criterion. These steps were retained; AI assisted Lean formalization and verification.'
+  license: CC-BY-NC-4.0
+classification:
+  arxiv:
+  - math.CO
+  - cs.IT
+  msc2020:
+  - 94A40
+  - 94B35
+  - 05D15
+sources:
+- title: Recovering robust repetition plans from error-free tests
+  type: original-proof
+  authors:
+  - A.V.Blinkova
+  relationship: other
+  note: Proposed first public presentation of the selected result; documented in the
+    author’s private research and proof records. No claim of historical priority is
+    made.
+- title: Соотнесение теоретического и эмпирического знания при использовании математических
+    методов в социологическом исследовании
+  type: paper
+  authors:
+  - Ю. Н. Толстова
+  doi: 10.31857/S013216250003164-3
+  relationship: background
+  url: https://www.socis.isras.ru/index.php?at=a&id=7458&page_id=453&pid=
+- title: Проблематика социологического измерения в теоретическом наследии Ю. Н. Толстовой
+  type: paper
+  authors:
+  - Н. С. Бабич
+  doi: 10.19181/4m.2026.35.2.6
+  relationship: background
+  url: https://soc4m.ru/index.php/soc4m/article/view/SCPQYW
+  note: ' Original PDF, printed pp. 189–190: https://soc4m.ru/index.php/soc4m/article/download/SCPQYW/9523/#page=9'
+- title: The discernibility matrices and functions in information systems
+  type: paper
+  authors:
+  - Andrzej Skowron
+  - Cecylia Rauszer
+  doi: 10.1007/978-94-015-7975-9_21
+  relationship: background
+  url: https://link.springer.com/book/10.1007/978-94-015-7975-9?page=2
+- title: Error Detecting and Error Correcting Codes
+  type: paper
+  authors:
+  - R. W. Hamming
+  doi: 10.1002/j.1538-7305.1950.tb00463.x
+  relationship: background
+  url: https://onlinelibrary.wiley.com/doi/10.1002/j.1538-7305.1950.tb00463.x
+- title: Sharp branch and trunk bounds for fault-tolerant test covers on upstream trees
+  type: paper
+  authors:
+  - Henry Chan Jung
+  doi: 10.5281/zenodo.25245459
+  relationship: background
+  note: Henry Chan Jung (2026), Sharp branch and trunk bounds for fault-tolerant test
+    covers on upstream trees, DOI 10.5281/zenodo.24705155; version 1.0.2, DOI 10.5281/zenodo.25245459.
+    This related result concerns optimal placement of binary measurements on prescribed
+    upstream trees under erroneous observations, not universal transfer from noiseless
+    sufficient-test families for arbitrary multivalued menus.
+- title: Exact Structural Abstraction and Tractability Limits
+  type: paper
+  authors:
+  - Tristan Simas
+  url: https://zenodo.org/records/20298951
+  relationship: background
+  note: 'Tristan Simas, Exact Structural Abstraction and Tractability Limits, v44 (19
+    May 2026), printed pp. 5–6, Proposition 2.1 and Corollary 2.2: https://zenodo.org/records/20298951
+    . Simas preserves equality of the complete set of optimal actions under coordinate
+    selection. P103 instead requires a common permissible action (intersection), and
+    characterizes universal transfer between catalogues and across substitution budgets.
+    Set equality is not equivalent to nonempty intersection.'
+- title: Functional dependencies distorted by errors
+  type: paper
+  authors:
+  - J. Demetrovics
+  - G. O. H. Katona
+  - D. Miklós
+  relationship: background
+  note: 'Discrete Applied Mathematics 156(6), 862–869 (15 March 2008), especially Proposition
+    2.1: recovery of error-resilient coordinate-subsets in the single-valued Hamming-substitution
+    setting from minimal noiseless sufficient subsets, without the original table.'
+  doi: 10.1016/j.dam.2007.05.038
+  url: https://www.renyi.hu/~ohkatona/paper_101.pdf#page=5
+- title: Rough Set Approach to Information Tables with Imprecise Decisions
+  type: paper
+  authors:
+  - M. Inuiguchi
+  - B. Li
+  relationship: background
+  note: 'RSCTC 2008, pp. 121–130, §2.2, equations (1)–(3): admissible decision sets
+    and their intersection for objects with identical observations; no criterion of
+    universal transfer under substitutions.'
+  doi: 10.1007/978-3-540-88425-5_13
+  url: https://link.springer.com/book/10.1007/978-3-540-88425-5
+- title: Resilient Sensor Placement for Fault Localization in Water Distribution Networks
+  type: paper
+  authors:
+  - W. Abbas
+  - L. Sela Perelman
+  - S. Amin
+  - X. Koutsoukos
+  relationship: background
+  note: 'ICCPS 2017, Proposition 3.2 and §3.3: known binary fault signatures, Hamming
+    separation and test multicover, not recovery of all plans from noiseless sufficient-test
+    families.'
+  url: https://cs.vuse.vanderbilt.edu/koutsoxd/www/Publications/p165-abbas.pdf#page=5
+- title: On Optimal Encodings and Systematicity in Function-Correcting Codes
+  type: paper
+  authors:
+  - Charul Rajput
+  - Kanchana Lokshmii Jagatti
+  - B. Sundar Rajan
+  relationship: background
+  note: 6 October 2026, §§II–III. Encoder optimization and redundancy, not transfer
+    for a fixed channel and catalogues.
+  url: https://arxiv.org/html/2610.09011v1
+- title: Обоснование научного вывода в прикладной социологии
+  type: book
+  authors:
+  - Г. С. Батыгин
+  url: https://www.isras.ru/files/File/publ/Scan_2018/Batygin_Obosnovanie_naucnogo_vyvoda_1986.pdf#page=6
+  relationship: background
+  note: 'М.: Наука, 1986. Основания перехода от факта к теоретической закономерности,
+    от факта вместе с закономерностью к действию. С. 6–7: операционализация, обобщение
+    данных, интерпретация и моделирование приведены как элементы научного вывода.'
+- title: Структура эмпирического результата в социологии и проблема его надежности
+  type: paper
+  authors:
+  - Г. И. Саганенко
+  url: https://www.isras.ru/index.php?id=3850&jn=72&l=&page_id=2384
+  relationship: background
+  note: 'Социология: 4М. 1994. № 3–4. С. 5–22. Надежность на этапах получения единичных
+    данных, построения их совокупности и анализа. Оригинальный текст, с. 5: общие и
+    предметно-специфические составляющие обоснованности. https://www.soc4m.ru/index.php/soc4m/article/download/3850/3598/#page=1'
+- title: When error-free sufficient tests determine robust diagnosis
+  type: original-proof
+  authors:
+  - A.V.Blinkova
+  relationship: other
+  note: Proposed first public presentation of the selected result; documented in the
+    author’s private research and proof records. No claim of historical priority is
+    made.
+- title: The Zero Error Capacity of a Noisy Channel
+  type: paper
+  authors:
+  - Claude E. Shannon
+  doi: 10.1109/TIT.1956.1056798
+  relationship: background
+  url: https://homepages.cwi.nl/~schaffne/courses/infcom/2014/Shannon_zeroerror.pdf#page=1
+- title: Coordinate-View Confusability Graphs and Matroid Rank Certificates
+  type: paper
+  authors:
+  - Tristan Simas
+  doi: 10.48550/arXiv.2602.23520
+  relationship: background
+  note: 'Simas (2026), §4.1, Theorem 4.6, https://arxiv.org/html/2602.23520v10#S4.SS1,
+    already characterizes full-tuple coordinate-view confusability by upward-closed
+    agreement sets (equivalently, downward-closed difference supports). No priority
+    for that classification is claimed. The result submitted for comparison concerns
+    a different question: for an arbitrary fixed channel, do all finite labelled catalogues
+    with equal noiseless sufficient-test families have equal zero-error diagnosis verdicts?
+    Counterexamples can be witnessed by two or three named histories.'
+- title: Coordinate-View Confusability Graphs and Matroid Rank Certificates (Lean artifact)
+  authors:
+  - Tristan Simas
+  type: other
+  doi: 10.5281/zenodo.20561409
+  relationship: background
+  note: 'Simas also provides a Lean formalization of the coordinate-view graph equality
+    criterion, MultiFact.confusabilityGraph_eq_iff_agreementUpwardFamily_eq in Ssot/MultiFact.lean,
+    archived as DOI 10.5281/zenodo.20561409. This confirms that the graph-class characterization
+    and equality result are already formalized; the present claim concerns the different
+    universal transfer verdict. Concept DOI redirects to Zenodo record 20753476 of the
+    same title. Exact arXiv v10 source archive: https://arxiv.org/src/2602.23520v10'
+- title: 'Generalized Function-Correcting Partition Codes: Bounds and constructions'
+  type: paper
+  authors:
+  - Charul Rajput
+  - Mahak
+  - V. Lalitha
+  relationship: background
+  note: 'v3 17 September 2026, §III-A: partitions with different admissible radii and
+    systematic encoding, not equal sufficient-test families across catalogues.'
+  url: https://arxiv.org/html/2605.03370v3
+- title: Distance Functional Dependencies in the Presence of Complex Values
+  type: paper
+  authors:
+  - S. Link
+  - K.-D. Schewe
+  relationship: background
+  note: Acta Cybernetica 16 (2004), 459–472, §4. Metrics and dependency axioms, not
+    a universal criterion for arbitrary fixed channels.
+  url: https://cyber.bibl.u-szeged.hu/index.php/actcybern/article/view/3636/3620
+- title: Function-Correcting Codes
+  type: paper
+  authors:
+  - Andreas Lenz
+  - Rawad Bitar
+  - Antonia Wachter-Zeh
+  - Eitan Yaakobi
+  doi: 10.1109/TIT.2023.3279768
+  relationship: background
+  note: IEEE Transactions on Information Theory 69(9), 5604–5618 (2023). Protects evaluation
+    of a message function by choosing a code; not universal decoder-existence transfer
+    for catalogues under a fixed channel.
+  url: https://arxiv.org/abs/2102.03094
+- title: Точный порядок локального сравнения двоичных таблиц при ограниченном бюджете
+    ошибок
+  type: paper
+  authors:
+  - A.V.Blinkova
+  doi: 10.5281/zenodo.25166011
+  relationship: background
+  note: 'Earlier published preprint in the same research programme. English alternative
+    title: The Exact Order of Local Comparison of Binary Tables under a Bounded Error
+    Budget. Background for the development of the present investigation; not a claim
+    of logical derivation.'
+- title: 'Alemetria: Decision Preservation'
+  type: other
+  authors:
+  - A.V.Blinkova
+  doi: 10.5281/zenodo.25617040
+  relationship: background
+  note: Software/code publication of the earlier result, distinct from the preprint
+    DOI 10.5281/zenodo.25166011. Palomar registration PALOMAR-2026-12-24-000320 v1.
+    Background for the development of the present investigation; not a claim of logical
+    derivation.
+automation:
+  methods:
+  - method: manual
+    notes: A.V.Blinkova formulated the sociological problem of justifying conclusions
+      and developed Alemetria’s methodological requirements from the historical foundations
+      of measurement and interpretation. These requirements led to the mathematical
+      question of decision choice and classification under distortions; the author interpreted
+      the results sociologically.
+  - method: agent
+    tool_setup: Generative AI (ChatGPT) and Lean 4; mathematical proof development,
+      formalization, independent technical verification and literature comparison.
+    notes: AI (ChatGPT) developed the mathematical criteria, proofs and counterexamples,
+      including the 2-Helly condition for robustness transfer and countercatalogues
+      for the fixed-channel criterion. These steps were retained; AI assisted Lean formalization
+      and verification. Detailed provenance is documented in the author’s private records.
+review:
+  status: agent-reviewed
+  reviewers:
+  - GPT-6.2 Astra Max
+  - GPT-6.2 Sol Ultra
+  - GPT-6.2 Astra Ultra
+  notes: An earlier independent technical replay passed on Lean 4.33.1. The source was
+    then migrated to pinned Lean 4.37.1 and Mathlib revision 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf.
+    An initial strict Solution build stopped on 12 deprecation diagnostics; exactly
+    those 12 lemma identifiers were replaced by standard aliases with identical checked
+    types. No mathematical statement or proof argument was changed. The subsequent clean
+    Lake build of Solution passed with zero warnings. Challenge was built separately,
+    with only six intentional statement-placeholder warnings, and had 40 definitions.
+    All six selected Challenge/Solution type printouts matched byte for byte and matched
+    the earlier technical replay; all 98 theorem axiom reports (16 P103 plus 82 P105,
+    shared modules counted once) used only Classical.choice, Quot.sound or propext.
+    All 11 Solution modules replayed separately, and fresh kernel replay passed (exit
+    0). The final documentation-only integration preserves the exact migrated proof,
+    pin and Comparator configuration bytes. Comparator was not run because the local
+    standard bubblewrap isolation probe failed with NETLINK_ROUTE permission error;
+    no bypass. Official Palomar preflight and acceptance have not occurred. No human
+    peer review or worldwide priority is claimed.
+related_formalizations:
+- title: Coordinate-View Confusability Graphs and Matroid Rank Certificates (Lean artifact)
+  url: https://doi.org/10.5281/zenodo.20561409
+  note: 'Tristan Simas, Ssot/MultiFact.lean, MultiFact.confusabilityGraph_eq_iff_agreementUpwardFamily_eq.
+    Independently formalizes the related coordinate-view graph equality criterion, not
+    the universal transfer theorem claimed here. Exact arXiv v10 source archive: https://arxiv.org/src/2602.23520v10
+    . Concept DOI resolves to record 20753476 (same title).'
+  id: https://doi.org/10.5281/zenodo.20561409
+  relationship: other

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Alemetria.P103.stable_iff_cover",
+    "Alemetria.P103.nonhelly_counterexample",
+    "Alemetria.P103.helly2_iff_transfer",
+    "Alemetria.P105.p105_expanded",
+    "Alemetria.P105.failure_iff_witness",
+    "Alemetria.P105.sharp_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
